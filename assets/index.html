@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>企鵝配送站：副詞用法與受詞用法</title>
+<style>
+  :root{
+    --bg:#dff1f8; --bg2:#f4fbfe; --card:#ffffff; --card2:#f2f9fc;
+    --ink:#17384a; --sub:#5b7a8c; --line:#cfe6ef;
+    --navy:#1d4e68; --sky:#57b6dd; --sky-deep:#2b8fbf;
+    --coral:#ff7a66; --coral-deep:#e85a45; --sun:#ffc94d;
+    --mint:#2fbf8f; --mint-bg:#e2f7ee; --red:#e5484d; --red-bg:#fdecec;
+    --pkg:#e8a94e; --pkg-dark:#c9832f;
+    --shadow:0 10px 28px rgba(23,72,99,.14);
+    --scene-sky1:#aee3f7; --scene-sky2:#e8f8fd; --road:#8fa8b5; --grass:#9fd8a8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c2231; --bg2:#102c3f; --card:#16344a; --card2:#1a3d55;
+      --ink:#eaf6fb; --sub:#a9c6d4; --line:#2a4f68;
+      --navy:#bfe6f7; --sky:#57b6dd; --sky-deep:#7ccbec;
+      --mint-bg:#123c2e; --red-bg:#47202a;
+      --shadow:0 10px 28px rgba(0,0,0,.35);
+      --scene-sky1:#17455f; --scene-sky2:#2a6484; --road:#54707f; --grass:#3d7a58;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Noto Sans TC","Noto Sans JP",system-ui,sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 340px,var(--bg2) 100%);
+    padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    -webkit-tap-highlight-color:transparent;
+  }
+  .jp{font-family:"Zen Maru Gothic","Noto Sans JP","Noto Sans TC",sans-serif}
+  ruby rt{font-size:.42em;color:var(--sub);font-weight:500;letter-spacing:.02em}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .wrap{max-width:920px;margin:0 auto;padding:18px 16px 8px}
+
+  /* ---------- header ---------- */
+  header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:900;letter-spacing:.02em;color:var(--navy);line-height:1.15}
+  h1 .accent{color:var(--coral-deep)}
+  @media (prefers-color-scheme: dark){ h1 .accent{color:var(--coral)} }
+  .subtitle{margin:4px 0 0;color:var(--sub);font-weight:700;font-size:15px}
+  .subtitle .lvl{display:inline-block;background:var(--sun);color:#6b4a00;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:900;margin-left:6px;vertical-align:2px}
+  .top-actions{display:flex;gap:8px}
+  .ghost-btn{background:var(--card);border:2px solid var(--line);color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:900;font-size:14px;box-shadow:var(--shadow)}
+  .ghost-btn:active{transform:translateY(1px)}
+
+  /* ---------- cheat sheet ---------- */
+  .cheat{display:none;margin-top:14px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+  .cheat.open{display:block}
+  .cheat h2{margin:0 0 6px;font-size:19px;color:var(--navy)}
+  .cheat p.lead{margin:0 0 12px;color:var(--sub);line-height:1.7}
+  .cheat-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:720px){.cheat-grid{grid-template-columns:1fr 1fr}}
+  .rule{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;line-height:1.65}
+  .rule b.form{color:var(--coral-deep);font-size:17px}
+  @media (prefers-color-scheme: dark){ .rule b.form{color:var(--coral)} }
+  .rule .ex{display:block;margin-top:2px;font-weight:700}
+  .rule .ex span{color:var(--sub);font-weight:500;font-size:14px}
+  .mantra{margin:14px 0 0;background:var(--mint-bg);border-radius:14px;padding:12px 16px;font-weight:700;line-height:1.8}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 4px;text-align:center;box-shadow:var(--shadow)}
+  .stat .num{font-size:22px;font-weight:900;color:var(--navy);line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat .lab{font-size:12px;color:var(--sub);font-weight:700}
+  .progress{height:12px;background:var(--card);border:2px solid var(--line);border-radius:999px;margin-top:10px;overflow:hidden}
+  .progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--mint));border-radius:999px;transition:width .6s ease}
+  .dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+  .dot{width:30px;height:30px;border-radius:9px;border:2px solid var(--line);background:var(--card);color:var(--sub);
+       display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;position:relative}
+  .dot::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line);transform:translateX(-50%)}
+  .dot span{position:relative;background:inherit;padding:0 3px;border-radius:4px}
+  .dot.now{border-color:var(--coral);color:var(--coral-deep);animation:bob 1.2s ease-in-out infinite}
+  .dot.done-ok{background:var(--mint);border-color:var(--mint);color:#fff}
+  .dot.done-ok::before{background:rgba(255,255,255,.55)}
+  .dot.done-part{background:var(--sun);border-color:var(--sun);color:#6b4a00}
+  .dot.done-part::before{background:rgba(107,74,0,.35)}
+  .dot.done-ng{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+  /* ---------- scene ---------- */
+  .scene{position:relative;margin-top:14px;border-radius:24px;overflow:hidden;border:2px solid var(--line);
+         background:linear-gradient(180deg,var(--scene-sky1),var(--scene-sky2) 72%);box-shadow:var(--shadow);height:212px}
+  .sun{position:absolute;top:16px;left:20px;width:44px;height:44px;border-radius:50%;background:var(--sun);
+       box-shadow:0 0 0 10px rgba(255,201,77,.28)}
+  .cloud{position:absolute;background:#fff;opacity:.92;border-radius:999px;height:22px}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .cloud::before{width:34px;height:34px;top:-16px;left:14px}
+  .cloud::after{width:24px;height:24px;top:-10px;right:12px}
+  .cloud.c1{width:92px;top:34px;left:24%;animation:drift 26s linear infinite alternate}
+  .cloud.c2{width:70px;top:64px;left:58%;animation:drift 34s linear infinite alternate-reverse}
+  @keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(26px)}}
+  .hills{position:absolute;left:0;right:0;bottom:44px;height:56px;background:var(--grass);opacity:.55;
+         border-radius:50% 50% 0 0/100% 100% 0 0;transform:scaleX(1.6)}
+  .bg-buildings{position:absolute;left:0;bottom:44px;display:flex;align-items:flex-end;gap:10px;padding-left:14px;opacity:.5}
+  .bg-buildings i{display:block;background:#fff;border-radius:6px 6px 0 0;position:relative}
+  .bg-buildings i::after{content:"";position:absolute;inset:8px;background:
+     repeating-linear-gradient(180deg,var(--sky) 0 7px,transparent 7px 15px);opacity:.65;border-radius:3px}
+  .road{position:absolute;left:0;right:0;bottom:0;height:46px;background:var(--road)}
+  .road::before{content:"";position:absolute;left:0;right:0;top:21px;height:5px;
+    background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 62px);opacity:.85}
+  .dest{position:absolute;right:14px;bottom:44px;width:118px;text-align:center;z-index:3}
+  .dest .roof{width:0;height:0;margin:0 auto;border-left:62px solid transparent;border-right:62px solid transparent;
+              border-bottom:30px solid var(--bld,#ff8a75)}
+  .dest .house{background:var(--card);border:2.5px solid var(--bld,#ff8a75);border-top:none;border-radius:0 0 10px 10px;
+               padding:7px 4px 9px}
+  .dest .sign{font-weight:900;font-size:19px;color:var(--navy);line-height:1.25}
+  .dest .sign-zh{font-size:12px;color:var(--sub);font-weight:700}
+  .dest .door{width:30px;height:38px;margin:6px auto 0;background:var(--bld,#ff8a75);border-radius:14px 14px 0 0;position:relative}
+  .dest .door::after{content:"";position:absolute;right:5px;top:18px;width:5px;height:5px;border-radius:50%;background:#fff}
+  .dest .flag{position:absolute;top:-8px;right:2px;width:26px;height:16px;background:var(--coral);
+              clip-path:polygon(0 0,100% 50%,0 100%);transform-origin:left center}
+  .scene.delivered .dest .flag{animation:wave .5s ease-in-out 4}
+  @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+  .penguin{position:absolute;left:5%;bottom:30px;width:96px;z-index:4;transition:left 1.15s cubic-bezier(.45,.05,.35,1)}
+  .penguin svg{display:block;width:100%;height:auto;overflow:visible}
+  .scene.partial .penguin{left:42%}
+  .scene.delivered .penguin{left:calc(100% - 238px)}
+  @media(max-width:560px){ .scene.delivered .penguin{left:calc(100% - 216px)} .penguin{width:84px} }
+  .scene.wrong .penguin{animation:shake .5s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}55%{transform:translateX(6px)}80%{transform:translateX(-4px)}}
+  .penguin .bob{animation:walkbob .55s ease-in-out infinite}
+  @keyframes walkbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .scene-tag{position:absolute;top:12px;right:12px;z-index:5;background:rgba(255,255,255,.92);color:#17384a;
+             border-radius:999px;padding:5px 14px;font-size:13px;font-weight:900;box-shadow:0 4px 14px rgba(23,72,99,.18)}
+  .scene-tag .st{color:var(--coral-deep)}
+  .scene-tag .st.ok{color:#12805c}
+
+  /* ---------- target word ---------- */
+  .target{margin-top:14px;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow);
+          display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .pkg-badge{flex:0 0 auto;width:74px;height:74px;border-radius:16px;background:linear-gradient(160deg,#f3bc67,var(--pkg));
+             border:2.5px solid var(--pkg-dark);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5f3c08}
+  .pkg-badge::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12px;transform:translateX(-50%);
+                    background:rgba(255,255,255,.45);border-left:2px solid var(--pkg-dark);border-right:2px solid var(--pkg-dark)}
+  .pkg-badge .no{position:relative;font-size:11px;font-weight:900;letter-spacing:.08em}
+  .pkg-badge .big{position:relative;font-size:26px;font-weight:900;line-height:1.1}
+  .target-main{flex:1 1 0;min-width:0}
+  .target-main .kicker{font-size:13px;color:var(--sub);font-weight:700}
+  .word-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .word{font-size:clamp(38px,10vw,52px);font-weight:900;color:var(--navy);line-height:1.35}
+  .word rt{color:var(--sky-deep)}
+  .meaning{font-size:18px;font-weight:900}
+  .type-tag{display:inline-block;background:var(--card2);border:1.5px solid var(--line);color:var(--sub);
+            border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+  .speak-btn{display:inline-flex;align-items:center;gap:6px;background:var(--sky);border:none;color:#fff;border-radius:999px;
+             padding:8px 16px;font-weight:900;font-size:14px;box-shadow:0 5px 14px rgba(43,143,191,.35)}
+  .speak-btn:active{transform:translateY(1px)}
+  .speak-btn svg{width:17px;height:17px;fill:#fff;flex:0 0 auto}
+  .speak-btn.small{padding:6px 13px;font-size:13px;min-height:38px}
+  .hint{margin:10px 2px 0;color:var(--sub);line-height:1.7;font-weight:500}
+  .hint b{color:var(--navy)}
+
+  /* ---------- sentence cards ---------- */
+  .sentences{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+  @media(min-width:760px){.sentences{grid-template-columns:1fr 1fr}}
+  .qcard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow);min-width:0}
+  .qcard .qlab{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--sub);font-size:13px;letter-spacing:.06em}
+  .qcard .qlab .n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+  @media (prefers-color-scheme: dark){ .qcard .qlab .n{background:var(--sky-deep);color:#0c2231} }
+  .sentence{font-size:clamp(21px,5.6vw,26px);font-weight:700;line-height:1.9;margin:10px 0 4px;overflow-wrap:anywhere;line-break:anywhere}
+  .blank{display:inline-flex;align-items:center;justify-content:center;min-width:58px;min-height:40px;padding:0 10px;margin:0 3px;
+         border:2.5px dashed var(--coral);border-radius:12px;color:var(--coral-deep);font-weight:900;background:var(--red-bg);
+         vertical-align:middle;line-height:1.2}
+  @media (prefers-color-scheme: dark){ .blank{color:var(--coral)} }
+  .blank.filled{border-style:solid;background:#fff3ec}
+  @media (prefers-color-scheme: dark){ .blank.filled{background:#4a2c26} }
+  .blank.ok{border-color:var(--mint);background:var(--mint-bg);color:#12805c}
+  .blank.ng{border-color:var(--red);background:var(--red-bg);color:var(--red);text-decoration:line-through}
+  .opts{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .opt{flex:1 1 62px;background:var(--card2);border:2.5px solid var(--line);color:var(--ink);border-radius:16px;
+       font-size:21px;font-weight:900;padding:10px 6px;min-height:56px;transition:transform .08s,background .15s,border-color .15s}
+  .opt:active{transform:scale(.96)}
+  .opt.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ .opt.sel{background:var(--sky);border-color:var(--sky);color:#0c2231} }
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.correct{background:var(--mint);border-color:var(--mint);color:#fff}
+  .opt.wrongpick{background:var(--red);border-color:var(--red);color:#fff}
+  .opt.dim{opacity:.45}
+  .feedback{display:none;margin-top:16px;border-top:2px dashed var(--line);padding-top:14px}
+  .feedback.show{display:block}
+  .verdict{font-weight:900;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .verdict.ok{color:#12805c}.verdict.ng{color:var(--red)}
+  @media (prefers-color-scheme: dark){ .verdict.ok{color:#4ade9e} }
+  .type-chip{background:var(--sun);color:#6b4a00;border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:900}
+  .completed{font-size:19px;font-weight:700;line-height:1.85;margin:8px 0 0;overflow-wrap:anywhere;line-break:anywhere}
+  .completed .ans{color:var(--coral-deep);font-weight:900;border-bottom:3px solid var(--sun);padding:0 2px}
+  @media (prefers-color-scheme: dark){ .completed .ans{color:var(--coral)} }
+  .trans{color:var(--sub);margin:2px 0 0;line-height:1.7}
+  .explain{margin:10px 0 0;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;line-height:1.75}
+  .feedback .speak-btn{margin-top:12px}
+
+  /* ---------- action bar ---------- */
+  .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:20;
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(180deg,transparent,var(--bg2) 34%)}
+  .actionbar .inner{max-width:920px;margin:0 auto}
+  .main-btn{width:100%;border:none;border-radius:20px;padding:17px 16px;font-size:19px;font-weight:900;color:#fff;
+    background:linear-gradient(180deg,#ff8a75,var(--coral-deep));box-shadow:0 12px 26px rgba(232,90,69,.38);letter-spacing:.03em}
+  .main-btn:disabled{background:#b9ccd6;box-shadow:none;color:#eef6fa;cursor:not-allowed}
+  @media (prefers-color-scheme: dark){ .main-btn:disabled{background:#33566c;color:#9db9c9} }
+  .main-btn.next{background:linear-gradient(180deg,#3ecf9b,#1d9e71);box-shadow:0 12px 26px rgba(29,158,113,.35)}
+  .main-btn:active:not(:disabled){transform:translateY(2px)}
+  .bar-note{text-align:center;color:var(--sub);font-size:13px;font-weight:700;margin:7px 0 0;min-height:18px}
+
+  /* ---------- end screen ---------- */
+  .end{display:none;margin-top:14px}
+  .end.show{display:block}
+  .end-card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px 20px;box-shadow:var(--shadow);text-align:center}
+  .end-card h2{margin:0;font-size:28px;color:var(--navy);font-weight:900}
+  .end-card p{color:var(--sub);line-height:1.8;margin:8px 0 0}
+  .end-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  @media(min-width:640px){.end-stats{grid-template-columns:repeat(4,1fr)}}
+  .end-stats .stat{box-shadow:none}
+  .end-stats .stat .num{font-size:28px}
+  .review{margin-top:16px;text-align:left}
+  .review h3{margin:0 0 10px;font-size:19px;color:var(--navy)}
+  .rev-item{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .rev-item .rword{font-weight:900;color:var(--navy);font-size:17px}
+  .rev-item .completed{font-size:18px}
+  .rev-item .yours{color:var(--red);font-weight:700;margin:6px 0 0}
+  .perfect{background:var(--mint-bg);border-radius:16px;padding:16px;font-weight:900;color:#12805c;line-height:1.8}
+  @media (prefers-color-scheme: dark){ .perfect{color:#4ade9e} }
+  .restart-btn{margin-top:18px;width:100%;border:none;border-radius:20px;padding:17px;font-size:19px;font-weight:900;color:#fff;
+    background:linear-gradient(180deg,#ff8a75,var(--coral-deep));box-shadow:0 12px 26px rgba(232,90,69,.38)}
+  .toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%) translateY(16px);z-index:30;background:var(--ink);color:var(--bg2);
+    border-radius:999px;padding:10px 20px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>企鵝<span class="accent">配送站</span></h1>
+      <p class="subtitle">副詞用法與受詞用法<span class="lvl">N4</span></p>
+    </div>
+    <div class="top-actions">
+      <button class="ghost-btn" id="cheatBtn" aria-expanded="false">規則小抄</button>
+      <button class="ghost-btn" id="restartTopBtn">重新開始</button>
+    </div>
+  </header>
+
+  <section class="cheat" id="cheat" aria-label="規則小抄">
+    <h2>規則小抄：同一個字，為什麼有時接「に」、有時接「を」？</h2>
+    <p class="lead">關鍵不在單字本身，而在它在句子裡的<b>工作</b>：它是在修飾動作，還是動作的對象？先問自己這一句，答案就出來了。</p>
+    <div class="cheat-grid">
+      <div class="rule"><b class="form jp">な形容詞 ＋ に</b> → 變成副詞，修飾動詞
+        <span class="ex jp">安全に運転する <span>安全地開車</span></span></div>
+      <div class="rule"><b class="form jp">い形容詞：去い ＋ く</b> → 變成副詞，修飾動詞
+        <span class="ex jp">楽しく遊ぶ <span>開心地玩耍</span></span></div>
+      <div class="rule"><b class="form jp">名詞 ＋ を</b> → 動作的對象（做什麼？）
+        <span class="ex jp">安全を守る <span>守護安全</span></span></div>
+      <div class="rule"><b class="form jp">名詞 ＋ で</b> → 原因（因為…所以…）
+        <span class="ex jp">心配で眠れない <span>因為擔心而睡不著</span></span></div>
+      <div class="rule"><b class="form jp">名詞 ＋ して</b> → て形連接，說明狀態或先後
+        <span class="ex jp">注意して聞く <span>專心地聽</span></span></div>
+      <div class="rule"><b class="form jp">形容詞 ＋ さ ＋ を</b> → 先變名詞，再當受詞
+        <span class="ex jp">楽しさを知る <span>體會樂趣</span></span></div>
+    </div>
+    <p class="mantra">判斷口訣：它在<b>修飾動作</b>嗎？→ 用「に／く／して」。<br>它是<b>動作的對象</b>嗎？→ 用「を」。表示<b>原因</b> → 用「で」。</p>
+  </section>
+
+  <div class="stats" aria-label="成績">
+    <div class="stat"><div class="num" id="stScore">0</div><div class="lab">分數</div></div>
+    <div class="stat"><div class="num" id="stStreak">0</div><div class="lab">連續全對</div></div>
+    <div class="stat"><div class="num" id="stDelivered">0</div><div class="lab">已送達包裹</div></div>
+    <div class="stat"><div class="num" id="stRound">1 / 14</div><div class="lab">配送進度</div></div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+
+  <main id="game">
+    <section class="scene" id="scene" aria-label="配送場景">
+      <div class="sun"></div>
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="hills"></div>
+      <div class="bg-buildings" aria-hidden="true">
+        <i style="width:44px;height:74px"></i><i style="width:36px;height:52px"></i><i style="width:50px;height:92px"></i>
+      </div>
+      <div class="road"></div>
+      <div class="scene-tag" id="sceneTag"></div>
+      <div class="penguin" id="penguin" aria-hidden="true">
+        <svg viewBox="0 0 120 132" role="img" aria-label="企鵝配送員">
+          <g class="bob">
+            <ellipse cx="38" cy="124" rx="15" ry="6" fill="#f59b3c"/>
+            <ellipse cx="82" cy="124" rx="15" ry="6" fill="#f59b3c"/>
+            <ellipse cx="60" cy="72" rx="42" ry="52" fill="#274b63"/>
+            <ellipse cx="60" cy="84" rx="28" ry="38" fill="#ffffff"/>
+            <ellipse cx="20" cy="80" rx="10" ry="24" fill="#274b63" transform="rotate(18 20 80)"/>
+            <circle cx="46" cy="44" r="5.5" fill="#17384a"/>
+            <circle cx="74" cy="44" r="5.5" fill="#17384a"/>
+            <circle cx="48" cy="42" r="1.8" fill="#fff"/>
+            <circle cx="76" cy="42" r="1.8" fill="#fff"/>
+            <ellipse cx="36" cy="56" rx="7" ry="4.5" fill="#ffb3a3" opacity=".85"/>
+            <ellipse cx="84" cy="56" rx="7" ry="4.5" fill="#ffb3a3" opacity=".85"/>
+            <path d="M50 54 Q60 50 70 54 Q60 66 50 54Z" fill="#f59b3c"/>
+            <path d="M34 24 Q60 10 86 24 L82 34 Q60 24 38 34Z" fill="#ff7a66"/>
+            <rect x="76" y="26" width="12" height="26" rx="5" fill="#ff7a66" transform="rotate(14 82 39)"/>
+            <g>
+              <rect x="66" y="78" width="46" height="38" rx="5" fill="#e8a94e" stroke="#c9832f" stroke-width="3"/>
+              <rect x="85" y="78" width="8" height="38" fill="#f7d9a8"/>
+              <rect x="66" y="92" width="46" height="7" fill="#f7d9a8" opacity=".8"/>
+              <path d="M80 78 q9 -12 18 0" fill="none" stroke="#c9832f" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+            <ellipse cx="98" cy="88" rx="9" ry="20" fill="#274b63" transform="rotate(-38 98 88)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="dest" id="dest">
+        <div class="flag"></div>
+        <div class="roof"></div>
+        <div class="house">
+          <div class="sign jp" id="destName">郵便局</div>
+          <div class="sign-zh" id="destZh">郵局</div>
+          <div class="door"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="target" aria-label="本包裹的單字">
+      <div class="pkg-badge"><span class="no">包裹</span><span class="big" id="pkgNo">1</span></div>
+      <div class="target-main">
+        <div class="kicker" id="targetKicker">送往郵局的包裹，標籤上的單字是：</div>
+        <div class="word-line">
+          <span class="word jp" id="word"></span>
+          <span class="meaning" id="meaning"></span>
+          <span class="type-tag" id="typeTag"></span>
+          <button class="speak-btn" id="wordSpeak"></button>
+        </div>
+        <p class="hint">同一個字，兩句話的接法不一樣。想一想：它是在<b>修飾動作</b>，還是<b>動作的對象</b>？把兩張標籤都貼好，才能配送。</p>
+      </div>
+    </section>
+
+    <section class="sentences" id="sentences"></section>
+  </main>
+
+  <section class="end" id="endScreen" aria-label="配送結果"></section>
+</div>
+
+<div class="actionbar" id="actionbar">
+  <div class="inner">
+    <button class="main-btn" id="mainBtn" disabled>確認標籤，配送包裹</button>
+    <p class="bar-note" id="barNote">兩句都要選好，才能出發配送</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+function R(kanji, kana){ return '<ruby>' + kanji + '<rt>' + kana + '</rt></ruby>'; }
+
+/* 每包：單字、目的地、兩句（副詞用法 × 受詞/其他用法）
+   q: pre 題幹前段HTML, post 後段HTML, ans 正解, opts 選項,
+      type 用法標籤, explain 為什麼, trans 中文翻譯, speak 朗讀全文 */
+var ROUNDS = [
+ { word:'安全', kana:'あんぜん', meaning:'安全', pos:'な形容詞', dest:'郵便局', destZh:'郵局', color:'#ff8a75',
+   qs:[
+    { pre:R('安全','あんぜん'), post:R('運転','うんてん')+'してください。', ans:'に', opts:['に','を','で','く'],
+      type:'副詞用法', explain:'「安全に」修飾「運転する」這個動作，表示「安全地開車」。な形容詞要變成副詞，就接「に」。',
+      trans:'請安全駕駛。', speak:'安全に運転してください。' },
+    { pre:'みんなで'+R('安全','あんぜん'), post:R('守','まも')+'りましょう。', ans:'を', opts:['を','に','で','して'],
+      type:'受詞用法', explain:'問「守護什麼？」→「安全」。安全是「守る」的對象，動作的對象用「を」。',
+      trans:'大家一起守護安全吧。', speak:'みんなで安全を守りましょう。' }
+   ]},
+ { word:'自由', kana:'じゆう', meaning:'自由', pos:'な形容詞・名詞', dest:'学校', destZh:'學校', color:'#57b6dd',
+   qs:[
+    { pre:R('自由','じゆう'), post:R('話','はな')+'してください。', ans:'に', opts:['に','を','で','く'],
+      type:'副詞用法', explain:'「自由に」修飾「話す」，表示「自由地說」。な形容詞＋に＝副詞用法。',
+      trans:'請自由地說。', speak:'自由に話してください。' },
+    { pre:R('自由','じゆう'), post:R('大切','たいせつ')+'にしています。', ans:'を', opts:['を','に','で','して'],
+      type:'受詞用法', explain:'「大切にしている」的對象是「自由」（珍惜什麼？→自由），所以用「を」。',
+      trans:'我很珍惜自由。', speak:'自由を大切にしています。' }
+   ]},
+ { word:'大切', kana:'たいせつ', meaning:'珍惜、重要', pos:'な形容詞', dest:'図書館', destZh:'圖書館', color:'#7cc47f',
+   qs:[
+    { pre:'この'+R('本','ほん')+'を'+R('大切','たいせつ'), post:R('使','つか')+'います。', ans:'に', opts:['に','を','で','く'],
+      type:'副詞用法', explain:'「大切に」修飾「使います」，表示「珍惜地使用」。受詞已經是「この本を」，大切在這裡是副詞。',
+      trans:'我會珍惜使用這本書。', speak:'この本を大切に使います。' },
+    { pre:R('命','いのち')+'の'+R('大切','たいせつ')+'さ', post:R('知','し')+'りました。', ans:'を', opts:['を','に','で','く'],
+      type:'受詞用法', explain:'「大切さ」＝重要性，先用「さ」把形容詞變成名詞；它是「知りました」的對象，所以再接「を」。',
+      trans:'我體會到了生命的重要性。', speak:'命の大切さを知りました。' }
+   ]},
+ { word:'元気', kana:'げんき', meaning:'精神、活力', pos:'な形容詞・名詞', dest:'公園', destZh:'公園', color:'#ffc94d',
+   qs:[
+    { pre:R('子','こ')+'どもたちは'+R('元気','げんき'), post:R('遊','あそ')+'んでいます。', ans:'に', opts:['に','を','で','く'],
+      type:'副詞用法', explain:'「元気に」修飾「遊んでいます」，表示「精神十足地玩」。な形容詞＋に。',
+      trans:'孩子們精神十足地玩耍。', speak:'子どもたちは元気に遊んでいます。' },
+    { pre:R('友','とも')+'だちの'+R('笑顔','えがお')+'から'+R('元気','げんき'), post:'もらいました。', ans:'を', opts:['を','に','で','して'],
+      type:'受詞用法', explain:'問「得到了什麼？」→「元気」。元気是「もらいました」的對象，用「を」。',
+      trans:'我從朋友的笑容得到了活力。', speak:'友だちの笑顔から元気をもらいました。' }
+   ]},
+ { word:'静か', kana:'しずか', meaning:'安靜', pos:'な形容詞', dest:'本屋', destZh:'書店', color:'#9b8cf2',
+   qs:[
+    { pre:R('図書館','としょかん')+'では'+R('静','しず')+'か', post:'してください。', ans:'に', opts:['に','を','で','く'],
+      type:'副詞用法', explain:'「静かにする」是固定說法，意思是「保持安靜」。静かに修飾「する」，用「に」。',
+      trans:'在圖書館請保持安靜。', speak:'図書館では静かにしてください。' },
+    { pre:R('夜','よる')+'の'+R('静','しず')+'かさ', post:R('楽','たの')+'しんでいます。', ans:'を', opts:['を','に','で','して'],
+      type:'受詞用法', explain:'「静かさ」＝寧靜（名詞），是「楽しんでいます」（享受什麼？）的對象，用「を」。',
+      trans:'我享受著夜晚的寧靜。', speak:'夜の静かさを楽しんでいます。' }
+   ]},
+ { word:'心配', kana:'しんぱい', meaning:'擔心', pos:'名詞・する動詞', dest:'病院', destZh:'醫院', color:'#4fb3a9',
+   qs:[
+    { pre:R('心配','しんぱい'), post:'かけてすみません。', ans:'を', opts:['を','に','で','して'],
+      type:'受詞用法', explain:'「心配をかける」是固定搭配，意思是「讓人擔心」。心配是「かける」的對象，用「を」。',
+      trans:'對不起，讓你擔心了。', speak:'心配をかけてすみません。' },
+    { pre:R('心配','しんぱい'), post:R('夜','よる')+'も'+R('眠','ねむ')+'れませんでした。', ans:'で', opts:['で','を','に','く'],
+      type:'原因の「で」', explain:'這裡的「で」表示原因：因為擔心，所以睡不著。名詞＋で＝「因為…」。',
+      trans:'因為擔心，我整夜都睡不著。', speak:'心配で夜も眠れませんでした。' }
+   ]},
+ { word:'注意', kana:'ちゅうい', meaning:'注意', pos:'名詞・する動詞', dest:'駅', destZh:'車站', color:'#f28bb4',
+   qs:[
+    { pre:R('先生','せんせい')+'の'+R('話','はなし')+'を'+R('注意','ちゅうい'), post:R('聞','き')+'いてください。', ans:'して', opts:['して','を','に','で'],
+      type:'て形連接', explain:'「注意して」＝專心地，用て形連接後面的「聞く」，說明聽的方式。受詞已經是「話を」了。',
+      trans:'請專心聽老師說話。', speak:'先生の話を注意して聞いてください。' },
+    { pre:R('車','くるま')+'に'+R('注意','ちゅうい'), post:R('払','はら')+'ってください。', ans:'を', opts:['を','して','に','で'],
+      type:'受詞用法', explain:'「注意を払う」是固定搭配，意思是「留意」。注意是「払う」的對象，用「を」；「車に」才是留意的目標。',
+      trans:'請留意車輛。', speak:'車に注意を払ってください。' }
+   ]},
+ { word:'安心', kana:'あんしん', meaning:'安心', pos:'名詞・する動詞', dest:'パン屋', destZh:'麵包店', color:'#f0a35e',
+   qs:[
+    { pre:R('安心','あんしん'), post:R('寝','ね')+'てください。', ans:'して', opts:['して','を','に','で'],
+      type:'て形連接', explain:'「安心して」＝安心地，用て形修飾「寝る」，說明睡覺時的狀態。',
+      trans:'請安心睡吧。', speak:'安心して寝てください。' },
+    { pre:R('家族','かぞく')+'の'+R('声','こえ')+'を'+R('聞','き')+'いて'+R('安心','あんしん'), post:R('得','え')+'ました。', ans:'を', opts:['を','に','で','く'],
+      type:'受詞用法', explain:'問「得到了什麼？」→「安心」。安心是「得ました」的對象，用「を」。',
+      trans:'聽到家人的聲音，我放下心來了。', speak:'家族の声を聞いて安心を得ました。' }
+   ]},
+ { word:'楽しい', kana:'たのしい', meaning:'開心', pos:'い形容詞', dest:'市場', destZh:'市場', color:'#ff8a75',
+   qs:[
+    { pre:R('友','とも')+'だちと'+R('楽','たの')+'し', post:R('遊','あそ')+'びました。', ans:'く', opts:['く','い','さを','さに'],
+      type:'副詞用法', explain:'い形容詞變副詞：去掉「い」加「く」。「楽しく」修飾「遊びました」，表示開心地玩。',
+      trans:'我和朋友開心地玩耍。', speak:'友だちと楽しく遊びました。' },
+    { pre:R('旅行','りょこう')+'の'+R('楽','たの')+'し', post:R('知','し')+'りました。', ans:'さを', opts:['さを','く','い','さで'],
+      type:'受詞用法', explain:'「楽しさ」＝樂趣，先用「さ」變成名詞；它是「知りました」的對象，所以接「さを」。',
+      trans:'我體會到了旅行的樂趣。', speak:'旅行の楽しさを知りました。' }
+   ]},
+ { word:'大きい', kana:'おおきい', meaning:'大', pos:'い形容詞', dest:'港', destZh:'港口', color:'#57b6dd',
+   qs:[
+    { pre:R('字','じ')+'を'+R('大','おお')+'き', post:R('書','か')+'いてください。', ans:'く', opts:['く','い','さを','さに'],
+      type:'副詞用法', explain:'「大きく」修飾「書いてください」，表示「寫大一點」。い形容詞去い加く變副詞。',
+      trans:'請把字寫大一點。', speak:'字を大きく書いてください。' },
+    { pre:R('箱','はこ')+'の'+R('大','おお')+'き', post:R('測','はか')+'りました。', ans:'さを', opts:['さを','く','い','さで'],
+      type:'受詞用法', explain:'「大きさ」＝大小（名詞），是「測りました」（量什麼？）的對象，所以接「さを」。',
+      trans:'我量了箱子的大小。', speak:'箱の大きさを測りました。' }
+   ]},
+ { word:'便利', kana:'べんり', meaning:'方便', pos:'な形容詞', dest:'空港', destZh:'機場', color:'#7cc47f',
+   qs:[
+    { pre:'このアプリは'+R('便利','べんり'), post:R('使','つか')+'えます。', ans:'に', opts:['に','を','で','く'],
+      type:'副詞用法', explain:'「便利に」修飾「使えます」，表示「方便地使用、用起來方便」。な形容詞＋に。',
+      trans:'這個 App 用起來很方便。', speak:'このアプリは便利に使えます。' },
+    { pre:R('生活','せいかつ')+'の'+R('便利','べんり')+'さ', post:R('感','かん')+'じます。', ans:'を', opts:['を','に','で','して'],
+      type:'受詞用法', explain:'「便利さ」＝便利性（名詞），是「感じます」（感受到什麼？）的對象，用「を」。',
+      trans:'我感受到生活的便利。', speak:'生活の便利さを感じます。' }
+   ]},
+ { word:'健康', kana:'けんこう', meaning:'健康', pos:'名詞・な形容詞', dest:'農場', destZh:'農場', color:'#ffc94d',
+   qs:[
+    { pre:R('健康','けんこう'), post:R('気','き')+'をつけています。', ans:'に', opts:['に','を','で','して'],
+      type:'動詞要求的「に」', explain:'「気をつける」的對象要用「に」：「健康に気をつける」＝注意健康。這裡的「に」不是副詞，而是動詞固定搭配的助詞。',
+      trans:'我很注意健康。', speak:'健康に気をつけています。' },
+    { pre:R('健康','けんこう'), post:R('守','まも')+'るために'+R('運動','うんどう')+'します。', ans:'を', opts:['を','に','で','して'],
+      type:'受詞用法', explain:'問「守護什麼？」→「健康」。健康是「守る」的對象，用「を」。同一個字，換了動詞，助詞就換了！',
+      trans:'為了守護健康，我會運動。', speak:'健康を守るために運動します。' }
+   ]},
+ { word:'親切', kana:'しんせつ', meaning:'親切', pos:'な形容詞・名詞', dest:'灯台', destZh:'燈塔', color:'#9b8cf2',
+   qs:[
+    { pre:R('店員','てんいん')+'さんは'+R('親切','しんせつ'), post:R('教','おし')+'えてくれました。', ans:'に', opts:['に','を','で','く'],
+      type:'副詞用法', explain:'「親切に」修飾「教えてくれました」，表示「親切地教我」。な形容詞＋に。',
+      trans:'店員親切地教了我。', speak:'店員さんは親切に教えてくれました。' },
+    { pre:R('友','とも')+'だちの'+R('親切','しんせつ'), post:R('忘','わす')+'れません。', ans:'を', opts:['を','に','で','して'],
+      type:'受詞用法', explain:'這裡的「親切」是名詞（好意），是「忘れません」（不忘記什麼？）的對象，用「を」。',
+      trans:'我不會忘記朋友的親切。', speak:'友だちの親切を忘れません。' }
+   ]},
+ { word:'準備', kana:'じゅんび', meaning:'準備', pos:'名詞・する動詞', dest:'山小屋', destZh:'山中小屋', color:'#4fb3a9',
+   qs:[
+    { pre:R('旅行','りょこう')+'の'+R('準備','じゅんび'), post:R('進','すす')+'めています。', ans:'を', opts:['を','に','で','して'],
+      type:'受詞用法', explain:'問「推進什麼？」→「準備」。準備是「進めています」的對象，用「を」。',
+      trans:'我正在進行旅行的準備。', speak:'旅行の準備を進めています。' },
+    { pre:R('準備','じゅんび'), post:R('出','で')+'かけました。', ans:'して', opts:['して','を','に','で'],
+      type:'て形連接', explain:'「準備して」＝準備好之後，用て形連接「出かけました」，表示動作的先後順序。',
+      trans:'我準備好之後出門了。', speak:'準備して出かけました。' }
+   ]}
+];
+
+var TOTAL = ROUNDS.length;
+var state;
+
+function shuffled(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function $(id){ return document.getElementById(id); }
+
+function newGame(shuffleOrder){
+  state = {
+    order: shuffleOrder ? shuffled(ROUNDS.map(function(_,i){return i;}))
+                        : ROUNDS.map(function(_,i){return i;}),
+    idx: 0, score: 0, streak: 0, bestStreak: 0, delivered: 0,
+    correctBlanks: 0, results: [], wrong: [],
+    selected: [null, null], phase: 'answer', optOrder: [[], []]
+  };
+  $('endScreen').className = 'end';
+  $('endScreen').innerHTML = '';
+  $('game').style.display = '';
+  $('actionbar').style.display = '';
+  renderRound();
+}
+
+function cur(){ return ROUNDS[state.order[state.idx]]; }
+
+function renderDots(){
+  var html = '';
+  for (var i = 0; i < TOTAL; i++){
+    var cls = 'dot';
+    if (i < state.results.length){
+      cls += state.results[i] === 2 ? ' done-ok' : (state.results[i] === 1 ? ' done-part' : ' done-ng');
+    } else if (i === state.idx && state.phase !== 'end'){
+      cls += ' now';
+    }
+    html += '<div class="' + cls + '"><span>' + (i + 1) + '</span></div>';
+  }
+  $('dots').innerHTML = html;
+}
+
+function renderStats(){
+  $('stScore').textContent = state.score;
+  $('stStreak').textContent = state.streak;
+  $('stDelivered').textContent = state.delivered;
+  $('stRound').textContent = Math.min(state.idx + 1, TOTAL) + ' / ' + TOTAL;
+  $('progressBar').style.width = (state.results.length / TOTAL * 100) + '%';
+  renderDots();
+}
+
+function setSceneTag(status, ok){
+  var r = cur();
+  $('sceneTag').innerHTML = '包裹 ' + (state.idx + 1) + ' → <span class="jp">' + r.dest + '</span>・<span class="st' + (ok ? ' ok' : '') + '">' + status + '</span>';
+}
+
+function renderRound(){
+  var r = cur();
+  state.selected = [null, null];
+  state.phase = 'answer';
+  state.optOrder = r.qs.map(function(q){ return shuffled(q.opts); });
+
+  var scene = $('scene');
+  scene.classList.remove('delivered', 'partial', 'wrong');
+  scene.style.setProperty('--bld', r.color);
+  $('destName').textContent = r.dest;
+  $('destZh').textContent = r.destZh;
+  setSceneTag('配送中', false);
+
+  $('pkgNo').textContent = state.idx + 1;
+  $('targetKicker').textContent = '送往' + r.destZh + '的包裹，標籤上的單字是：';
+  $('word').innerHTML = R(r.word, r.kana);
+  $('meaning').textContent = r.meaning;
+  $('typeTag').textContent = r.pos;
+  $('wordSpeak').innerHTML = SPEAKER + '朗讀單字';
+
+  var labels = ['標籤一', '標籤二'];
+  $('sentences').innerHTML = r.qs.map(function(q, qi){
+    var opts = state.optOrder[qi].map(function(o){
+      return '<button class="opt jp" data-q="' + qi + '" data-v="' + o + '" aria-pressed="false" aria-label="' +
+        labels[qi] + '選項 ' + o + '">' + o + '</button>';
+    }).join('');
+    return '<article class="qcard" id="qcard' + qi + '">' +
+      '<div class="qlab"><span class="n">' + (qi + 1) + '</span>' + labels[qi] + '：空格要貼哪一張？</div>' +
+      '<p class="sentence jp">' + q.pre + '<span class="blank" id="blank' + qi + '">？</span>' + q.post + '</p>' +
+      '<div class="opts">' + opts + '</div>' +
+      '<div class="feedback" id="fb' + qi + '" aria-live="polite"></div>' +
+    '</article>';
+  }).join('');
+
+  var btns = document.querySelectorAll('.opt');
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener('click', onSelect);
+  }
+
+  var main = $('mainBtn');
+  main.textContent = '確認標籤，配送包裹';
+  main.className = 'main-btn';
+  main.disabled = true;
+  $('barNote').textContent = '兩句都要選好，才能出發配送';
+  renderStats();
+}
+
+function onSelect(ev){
+  if (state.phase !== 'answer') return;
+  var qi = Number(ev.currentTarget.getAttribute('data-q'));
+  var v = ev.currentTarget.getAttribute('data-v');
+  state.selected[qi] = v;
+  var blank = $('blank' + qi);
+  blank.textContent = v;
+  blank.classList.add('filled');
+  var sibs = document.querySelectorAll('.opt[data-q="' + qi + '"]');
+  for (var i = 0; i < sibs.length; i++){
+    var on = sibs[i].getAttribute('data-v') === v;
+    sibs[i].classList.toggle('sel', on);
+    sibs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  var ready = state.selected[0] !== null && state.selected[1] !== null;
+  $('mainBtn').disabled = !ready;
+  $('barNote').textContent = ready ? '標籤貼好了，確認後就出發！' : '還有一句沒選好喔';
+}
+
+function confirmRound(){
+  var r = cur();
+  state.phase = 'feedback';
+  var correctCount = 0;
+
+  r.qs.forEach(function(q, qi){
+    var picked = state.selected[qi];
+    var ok = picked === q.ans;
+    if (ok){ correctCount++; state.correctBlanks++; state.score += 10; }
+    else {
+      state.wrong.push({ word: r.word, kana: r.kana, meaning: r.meaning, q: q, picked: picked });
+    }
+    var blank = $('blank' + qi);
+    blank.classList.remove('filled');
+    blank.classList.add(ok ? 'ok' : 'ng');
+    var sibs = document.querySelectorAll('.opt[data-q="' + qi + '"]');
+    for (var i = 0; i < sibs.length; i++){
+      var v = sibs[i].getAttribute('data-v');
+      sibs[i].disabled = true;
+      sibs[i].classList.remove('sel');
+      if (v === q.ans) sibs[i].classList.add('correct');
+      else if (v === picked) sibs[i].classList.add('wrongpick');
+      else sibs[i].classList.add('dim');
+    }
+    var fb = $('fb' + qi);
+    fb.innerHTML =
+      '<div class="verdict ' + (ok ? 'ok' : 'ng') + '">' +
+        (ok ? '✓ 貼對了！' : '✗ 正確標籤是「' + q.ans + '」') +
+        '<span class="type-chip">' + q.type + '</span></div>' +
+      '<p class="completed jp">' + q.pre + '<span class="ans">' + q.ans + '</span>' + q.post + '</p>' +
+      '<p class="trans">' + q.trans + '</p>' +
+      '<p class="explain">' + q.explain + '</p>' +
+      '<button class="speak-btn small" data-speak="' + q.speak + '">' + SPEAKER + '朗讀這句</button>';
+    fb.classList.add('show');
+  });
+
+  state.results.push(correctCount);
+  var scene = $('scene');
+  if (correctCount === 2){
+    state.score += 5;
+    state.streak++;
+    state.bestStreak = Math.max(state.bestStreak, state.streak);
+    state.delivered++;
+    scene.classList.add('delivered');
+    setSceneTag('已送達', true);
+    $('barNote').textContent = '兩張標籤都正確，包裹送達！（每格 10 分＋全對獎勵 5 分）';
+  } else if (correctCount === 1){
+    state.streak = 0;
+    scene.classList.add('partial');
+    setSceneTag('待補送', false);
+    $('barNote').textContent = '對了一張標籤，企鵝先送到一半。看完解釋再出發下一包！';
+  } else {
+    state.streak = 0;
+    scene.classList.add('wrong');
+    setSceneTag('退回重貼', false);
+    $('barNote').textContent = '兩張都貼錯了，包裹退回。看完解釋，下一包再加油！';
+  }
+
+  var main = $('mainBtn');
+  main.disabled = false;
+  main.className = 'main-btn next';
+  main.textContent = state.idx === TOTAL - 1 ? '查看配送結果' : '下一個包裹 →';
+  renderStats();
+  bindSpeakButtons();
+}
+
+function nextRound(){
+  if (state.idx === TOTAL - 1){ showEnd(); return; }
+  state.idx++;
+  renderRound();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showEnd(){
+  state.phase = 'end';
+  $('game').style.display = 'none';
+  $('actionbar').style.display = 'none';
+  renderStats();
+  var totalBlanks = TOTAL * 2;
+  var acc = Math.round(state.correctBlanks / totalBlanks * 100);
+  var praise = acc === 100 ? '全部送達，完美配送！你已經分得清副詞用法和受詞用法了。'
+             : acc >= 80 ? '配送得很順利！再看一次下面的錯題，就更穩了。'
+             : acc >= 50 ? '送完一輪了！把錯題複習一遍，再送一次會進步很多。'
+             : '辛苦了！先打開「規則小抄」看口訣，再送一次試試看。';
+
+  var reviewHtml;
+  if (state.wrong.length === 0){
+    reviewHtml = '<div class="perfect">沒有錯題，全部標籤都貼對了！</div>';
+  } else {
+    reviewHtml = '<h3>錯題複習（' + state.wrong.length + ' 題）</h3>' + state.wrong.map(function(w){
+      return '<div class="rev-item">' +
+        '<span class="rword jp">' + R(w.word, w.kana) + '</span> <span class="type-tag">' + w.meaning + '</span> ' +
+        '<span class="type-chip">' + w.q.type + '</span>' +
+        '<p class="completed jp">' + w.q.pre + '<span class="ans">' + w.q.ans + '</span>' + w.q.post + '</p>' +
+        '<p class="trans">' + w.q.trans + '</p>' +
+        '<p class="yours">你選了「' + w.picked + '」，正確是「' + w.q.ans + '」</p>' +
+        '<p class="explain">' + w.q.explain + '</p>' +
+        '<button class="speak-btn small" data-speak="' + w.q.speak + '" style="margin-top:12px">' + SPEAKER + '朗讀這句</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  var end = $('endScreen');
+  end.innerHTML =
+    '<div class="end-card">' +
+      '<h2>今日配送完成！</h2><p>' + praise + '</p>' +
+      '<div class="end-stats">' +
+        '<div class="stat"><div class="num">' + state.score + '</div><div class="lab">總分</div></div>' +
+        '<div class="stat"><div class="num">' + acc + '%</div><div class="lab">正確率（' + state.correctBlanks + ' / ' + totalBlanks + ' 格）</div></div>' +
+        '<div class="stat"><div class="num">' + state.delivered + ' / ' + TOTAL + '</div><div class="lab">全對送達包裹</div></div>' +
+        '<div class="stat"><div class="num">' + state.bestStreak + '</div><div class="lab">最高連續全對</div></div>' +
+      '</div>' +
+      '<div class="review">' + reviewHtml + '</div>' +
+      '<button class="restart-btn" id="againBtn">再送一次（打亂順序）</button>' +
+    '</div>';
+  end.classList.add('show');
+  $('againBtn').addEventListener('click', function(){
+    newGame(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  bindSpeakButtons();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- speech ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+function speak(text){
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'){
+    toast('這台裝置不支援朗讀功能');
+    return;
+  }
+  try{
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP';
+    u.rate = 0.88;
+    var voices = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < voices.length; i++){
+      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('ja') === 0){ u.voice = voices[i]; break; }
+    }
+    window.speechSynthesis.speak(u);
+  } catch(e){
+    toast('朗讀失敗，請再試一次');
+  }
+}
+function bindSpeakButtons(){
+  var btns = document.querySelectorAll('[data-speak]');
+  for (var i = 0; i < btns.length; i++){
+    if (btns[i].getAttribute('data-bound')) continue;
+    btns[i].setAttribute('data-bound', '1');
+    btns[i].addEventListener('click', function(ev){
+      speak(ev.currentTarget.getAttribute('data-speak'));
+    });
+  }
+}
+
+/* ---------- wire up ---------- */
+$('mainBtn').addEventListener('click', function(){
+  if (state.phase === 'answer') confirmRound();
+  else if (state.phase === 'feedback') nextRound();
+});
+$('wordSpeak').addEventListener('click', function(){ speak(cur().word); });
+$('cheatBtn').addEventListener('click', function(){
+  var c = $('cheat');
+  var open = c.classList.toggle('open');
+  $('cheatBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$('restartTopBtn').addEventListener('click', function(){
+  newGame(true);
+  toast('已重新開始，包裹順序打亂了');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined){
+  window.speechSynthesis.onvoiceschanged = function(){};
+}
+
+newGame(false);
+</script>
+</body>
+</html>
